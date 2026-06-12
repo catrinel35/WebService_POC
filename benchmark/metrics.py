@@ -1,24 +1,13 @@
-"""
-Modul pentru colectarea metricilor de performanta.
-"""
 import time
 import psutil
 import os
 
 def measure(func, *args, **kwargs):
-    """
-    Executa o functie si returneaza:
-      - latenta (ms)
-      - marimea payload-ului de raspuns (bytes)  -- opțional, setat din exterior
-      - utilizarea CPU (%)
-      - utilizarea memoriei (MB)
-    """
+
     process = psutil.Process(os.getpid())
 
-    # masurim memoria inainte
-    mem_before = process.memory_info().rss / (1024 * 1024)  # MB
+    mem_before = process.memory_info().rss / (1024 * 1024)
 
-    # masurim CPU si latenta
     cpu_before = psutil.cpu_percent(interval=None)
     t_start    = time.perf_counter()
 

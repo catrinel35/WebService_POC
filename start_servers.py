@@ -1,8 +1,3 @@
-"""
-Script pentru pornirea tuturor serverelor simultan.
-Rulare: python start_servers.py
-Oprire: Ctrl+C
-"""
 import subprocess, sys, os, time, signal
 
 BASE = os.path.dirname(os.path.abspath(__file__))

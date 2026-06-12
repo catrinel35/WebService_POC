@@ -1,7 +1,3 @@
-"""
-Genereaza grafice din rezultatele benchmark-ului.
-Rulare: python benchmark/plot_results.py
-"""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -63,7 +59,6 @@ def plot_avg_latency(df):
     plt.close()
 
 def plot_soap_security_overhead(df):
-    """Grafic special: SOAP vs SOAP_Secure per test — overhead-ul securitatii."""
     fig, ax = plt.subplots(figsize=(10, 6))
 
     tests = ["add", "products", "echo"]
@@ -83,7 +78,6 @@ def plot_soap_security_overhead(df):
     bars2 = ax.bar(x + width/2, sec_means,  width, label="SOAP + WS-Security",
                    color=COLORS["SOAP_Secure"], edgecolor="white")
 
-    # overhead % deasupra barelor secure
     for b1, b2, s, se in zip(bars1, bars2, soap_means, sec_means):
         if s > 0:
             overhead = ((se - s) / s) * 100

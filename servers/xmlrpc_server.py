@@ -1,7 +1,3 @@
-"""
-XML-RPC Server - ruleaza pe portul 8001
-Pornire: python servers/xmlrpc_server.py
-"""
 from xmlrpc.server import SimpleXMLRPCServer
 
 PRODUCTS = [
@@ -13,7 +9,6 @@ def add(a, b):
     return a + b
 
 def get_products():
-    # xmlrpc nu suporta liste de dict-uri direct, serializam ca string
     import json
     return json.dumps(PRODUCTS)
 

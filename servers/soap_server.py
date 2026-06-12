@@ -1,7 +1,3 @@
-"""
-SOAP Server - ruleaza pe portul 8002
-Implementare manuala cu Flask + XML pur (fara spyne)
-"""
 from flask import Flask, request, Response
 import json
 import xml.etree.ElementTree as ET
@@ -53,13 +49,11 @@ def soap_response(body_content):
 </soapenv:Envelope>"""
 
 def parse_soap_body(xml_data):
-    """Extrage operatia si parametrii din request-ul SOAP."""
     root = ET.fromstring(xml_data)
     ns = {"soapenv": "http://schemas.xmlsoap.org/soap/envelope/"}
     body = root.find("soapenv:Body", ns)
     if body is None:
         body = root.find("{http://schemas.xmlsoap.org/soap/envelope/}Body")
-    # primul copil al Body-ului e operatia
     operation = list(body)[0]
     op_name = operation.tag.split("}")[-1] if "}" in operation.tag else operation.tag
     params = {child.tag.split("}")[-1]: child.text for child in operation}

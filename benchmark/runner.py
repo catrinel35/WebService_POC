@@ -1,7 +1,3 @@
-"""
-Benchmark Runner - testeaza toate protocoalele si salveaza rezultatele.
-Rulare: python benchmark/runner.py
-"""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -13,8 +9,6 @@ from benchmark.metrics import measure
 N_REQUESTS   = 100
 RESULTS_FILE = os.path.join(os.path.dirname(os.path.dirname(__file__)), "results", "results.csv")
 
-# ─── Client XML-RPC ───────────────────────────────────────────
-
 _xmlrpc_client = None
 
 def get_xmlrpc_client():
@@ -23,7 +17,6 @@ def get_xmlrpc_client():
         _xmlrpc_client = xmlrpc.client.ServerProxy("http://localhost:8001/")
     return _xmlrpc_client
 
-# ─── SOAP helper ──────────────────────────────────────────────
 
 def soap_call(port, operation, params_xml, secure=False):
     if secure:
@@ -56,30 +49,26 @@ def soap_call(port, operation, params_xml, secure=False):
     )
     return r.text
 
-# ─── Functii de apel ──────────────────────────────────────────
 
-# ADD
 def call_xmlrpc_add():        return get_xmlrpc_client().add(5, 3)
 def call_soap_add():          return soap_call(8002, "add", "<a>5</a><b>3</b>")
 def call_soap_sec_add():      return soap_call(8005, "add", "<a>5</a><b>3</b>", secure=True)
 def call_rest_add():          return requests.get("http://localhost:8003/add", params={"a":5,"b":3}).json()
 def call_graphql_add():       return requests.post("http://localhost:8004/graphql", json={"query":"{ add(a:5, b:3) }"}).json()
 
-# PRODUCTS
 def call_xmlrpc_products():   return json.loads(get_xmlrpc_client().get_products())
 def call_soap_products():     return soap_call(8002, "get_products", "")
 def call_soap_sec_products(): return soap_call(8005, "get_products", "", secure=True)
 def call_rest_products():     return requests.get("http://localhost:8003/products").json()
 def call_graphql_products():  return requests.post("http://localhost:8004/graphql", json={"query":"{ products { id name price } }"}).json()
 
-# ECHO
 def call_xmlrpc_echo():       return get_xmlrpc_client().echo("hello")
 def call_soap_echo():         return soap_call(8002, "echo", "<message>hello</message>")
 def call_soap_sec_echo():     return soap_call(8005, "echo", "<message>hello</message>", secure=True)
 def call_rest_echo():         return requests.post("http://localhost:8003/echo", json={"message":"hello"}).json()
 def call_graphql_echo():      return requests.post("http://localhost:8004/graphql", json={"query":'{ echo(message:"hello") }'}).json()
 
-# ─── Runner ───────────────────────────────────────────────────
+
 
 def run_test(name, func):
     print(f"  {name:<25} ({N_REQUESTS} req)...", end=" ", flush=True)

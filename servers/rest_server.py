@@ -1,7 +1,3 @@
-"""
-REST Server - ruleaza pe portul 8003
-Pornire: python servers/rest_server.py
-"""
 from flask import Flask, jsonify, request
 
 app = Flask(__name__)

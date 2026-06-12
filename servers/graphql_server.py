@@ -1,7 +1,3 @@
-"""
-GraphQL Server - ruleaza pe portul 8004
-Pornire: python servers/graphql_server.py
-"""
 from flask import Flask, request, jsonify
 import graphene
 import json
@@ -13,7 +9,6 @@ RAW_PRODUCTS = [
     for i in range(1, 21)
 ]
 
-# --- Schema GraphQL ---
 
 class Product(graphene.ObjectType):
     id    = graphene.Int()
@@ -40,7 +35,6 @@ class Query(graphene.ObjectType):
 
 schema = graphene.Schema(query=Query)
 
-# --- Endpoint manual (fara flask-graphql deprecated) ---
 
 @app.route("/graphql", methods=["POST"])
 def graphql_endpoint():
