@@ -139,4 +139,4 @@ def soap_secure_endpoint():
 if __name__ == "__main__":
     print("SOAP Secure server pornit pe portul 8005...")
     print("Securitate: WS-Security UsernameToken + payload encryption simulat")
-    app.run(host="localhost", port=8005, debug=False, threaded=True, use_reloader=False)
+    app.run(host="127.0.0.1", port=8005, debug=False, threaded=True, use_reloader=False)

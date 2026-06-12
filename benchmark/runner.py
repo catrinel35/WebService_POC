@@ -14,7 +14,7 @@ _xmlrpc_client = None
 def get_xmlrpc_client():
     global _xmlrpc_client
     if _xmlrpc_client is None:
-        _xmlrpc_client = xmlrpc.client.ServerProxy("http://localhost:8001/")
+        _xmlrpc_client = xmlrpc.client.ServerProxy("http://127.0.0.1:8001/")
     return _xmlrpc_client
 
 
@@ -43,7 +43,7 @@ def soap_call(port, operation, params_xml, secure=False):
 </soapenv:Envelope>"""
 
     r = requests.post(
-        f"http://localhost:{port}/",
+        f"http://127.0.0.1:{port}/",
         data=body.encode("utf-8"),
         headers={"Content-Type": "text/xml", "SOAPAction": operation},
     )
@@ -53,21 +53,20 @@ def soap_call(port, operation, params_xml, secure=False):
 def call_xmlrpc_add():        return get_xmlrpc_client().add(5, 3)
 def call_soap_add():          return soap_call(8002, "add", "<a>5</a><b>3</b>")
 def call_soap_sec_add():      return soap_call(8005, "add", "<a>5</a><b>3</b>", secure=True)
-def call_rest_add():          return requests.get("http://localhost:8003/add", params={"a":5,"b":3}).json()
-def call_graphql_add():       return requests.post("http://localhost:8004/graphql", json={"query":"{ add(a:5, b:3) }"}).json()
+def call_rest_add():          return requests.get("http://127.0.0.1:8003/add", params={"a":5,"b":3}).json()
+def call_graphql_add():       return requests.post("http://127.0.0.1:8004/graphql", json={"query":"{ add(a:5, b:3) }"}).json()
 
 def call_xmlrpc_products():   return json.loads(get_xmlrpc_client().get_products())
 def call_soap_products():     return soap_call(8002, "get_products", "")
 def call_soap_sec_products(): return soap_call(8005, "get_products", "", secure=True)
-def call_rest_products():     return requests.get("http://localhost:8003/products").json()
-def call_graphql_products():  return requests.post("http://localhost:8004/graphql", json={"query":"{ products { id name price } }"}).json()
+def call_rest_products():     return requests.get("http://127.0.0.1:8003/products").json()
+def call_graphql_products():  return requests.post("http://127.0.0.1:8004/graphql", json={"query":"{ products { id name price } }"}).json()
 
 def call_xmlrpc_echo():       return get_xmlrpc_client().echo("hello")
 def call_soap_echo():         return soap_call(8002, "echo", "<message>hello</message>")
 def call_soap_sec_echo():     return soap_call(8005, "echo", "<message>hello</message>", secure=True)
-def call_rest_echo():         return requests.post("http://localhost:8003/echo", json={"message":"hello"}).json()
-def call_graphql_echo():      return requests.post("http://localhost:8004/graphql", json={"query":'{ echo(message:"hello") }'}).json()
-
+def call_rest_echo():         return requests.post("http://127.0.0.1:8003/echo", json={"message":"hello"}).json()
+def call_graphql_echo():      return requests.post("http://127.0.0.1:8004/graphql", json={"query":'{ echo(message:"hello") }'}).json()
 
 
 def run_test(name, func):
@@ -92,11 +91,11 @@ def run_test(name, func):
 
 def check_servers():
     checks = [
-        ("XML-RPC (8001)", lambda: requests.get("http://localhost:8001/", timeout=2)),
-        ("SOAP    (8002)", lambda: requests.get("http://localhost:8002/", timeout=2)),
-        ("REST    (8003)", lambda: requests.get("http://localhost:8003/add?a=1&b=1", timeout=2)),
-        ("GraphQL (8004)", lambda: requests.post("http://localhost:8004/graphql", json={"query":"{add(a:1,b:1)}"}, timeout=2)),
-        ("SOAP-Sec(8005)", lambda: requests.post("http://localhost:8005/", data=b"<test/>", timeout=2)),
+        ("XML-RPC (8001)", lambda: requests.get("http://127.0.0.1:8001/", timeout=2)),
+        ("SOAP    (8002)", lambda: requests.get("http://127.0.0.1:8002/", timeout=2)),
+        ("REST    (8003)", lambda: requests.get("http://127.0.0.1:8003/add?a=1&b=1", timeout=2)),
+        ("GraphQL (8004)", lambda: requests.post("http://127.0.0.1:8004/graphql", json={"query":"{add(a:1,b:1)}"}, timeout=2)),
+        ("SOAP-Sec(8005)", lambda: requests.post("http://127.0.0.1:8005/", data=b"<test/>", timeout=2)),
     ]
     all_ok = True
     for name, fn in checks:

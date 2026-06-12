@@ -22,7 +22,7 @@ class FastXMLRPCServer(SimpleXMLRPCServer):
 
 if __name__ == "__main__":
     server = FastXMLRPCServer(
-        ("localhost", 8001),
+        ("127.0.0.1", 8001),
         logRequests=False,
         allow_none=True
     )
