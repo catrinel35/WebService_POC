@@ -52,4 +52,4 @@ def graphql_endpoint():
 if __name__ == "__main__":
     print("GraphQL server pornit pe portul 8004...")
     print("Endpoint: http://localhost:8004/graphql")
-    app.run(host="localhost", port=8004, debug=False)
+    app.run(host="localhost", port=8004, debug=False, threaded=True, use_reloader=False)

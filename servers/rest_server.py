@@ -25,4 +25,4 @@ def echo():
 
 if __name__ == "__main__":
     print("REST server pornit pe portul 8003...")
-    app.run(host="localhost", port=8003, debug=False)
+    app.run(host="localhost", port=8003, debug=False, threaded=True, use_reloader=False)

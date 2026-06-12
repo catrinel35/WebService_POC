@@ -91,4 +91,5 @@ def soap_endpoint():
 if __name__ == "__main__":
     print("SOAP server pornit pe portul 8002...")
     print("WSDL disponibil la: http://localhost:8002/")
-    app.run(host="localhost", port=8002, debug=False)
+    app.run(host="localhost", port=8002, debug=False, threaded=True, use_reloader=False)
+
